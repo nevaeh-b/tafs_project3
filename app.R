@@ -50,11 +50,11 @@ server <- function(input, output, session) {
   output$ai_table <- renderTable(data.frame(
     Tab           = c("PCA", "Data 1", "Data 2"),
     `What AI did` = c("TODO", "TODO", "TODO"),
-    `What we did` = c("TODO", "TODO", "TODO"),
+    `What we did` = c("TODO", "TODO", "시각화 된 것을 보고 어느 부분에서 문제가 있었는지 찾고 수정"),
     check.names = FALSE))
   output$ai_reflection <- renderTable(data.frame(
     Member     = c("박채빈", "유나안", "임서원", "정예은", "조윤서"),
-    Reflection = c("TODO",
+    Reflection = c("AI가 코드를 빠르게 만들어주고 직접 구현하기 전에 여러 버전의 시각화를 비교할 수 있어서 좋았다. 다만 '부딪힘'과 같은 표현을 빠뜨리기도 하였고 예시로 보여준 시각화에 엉뚱한 설명을 덧붙이거나 다른 숫자를 넣기도 했다. 이를 통해 겉으로 봤을 때 깔끔한 그래프도 틀릴 수 있으며 기존 데이터와 대조해보고 직접 이해하는 것이 중요하다는 것을 깨달았다.",
                    "TODO", 
                    "TODO", 
                    "TODO", 
@@ -71,7 +71,7 @@ server <- function(input, output, session) {
     ),
     
     Contribution = c(
-      "TODO",
+      "Data2 전처리 결과 분석 및 시각화 구현",
       "TODO",
       "TODO",
       "TODO",
