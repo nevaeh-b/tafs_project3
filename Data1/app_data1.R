@@ -322,7 +322,7 @@ data1_ui <- function(id) {
   next_q <- function(...) p(style = "margin: 8px 0 0; color: #0b4f7a;", strong("→ Next: "), ...)
   tagList(
     h2("Does workplace size matter?"),
-    p("Industrial injuries in Korea, 2020–2024. Injury rate = injured workers / workers × 100 (%). Occupational diseases are excluded."),
+    p("Industrial injuries in Korea, 2020–2024. Accident rate = injured workers / workers × 100 (%). Occupational diseases are excluded."),
     div(style = "margin-bottom: 12px;",
         strong("How this page is organised: "), "each section starts from a question left open by the one before it.",
         tags$ol(style = "margin: 4px 0 0;",
