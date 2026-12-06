@@ -1,0 +1,85 @@
+library(shiny)
+library(bslib)
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+library(Matrix)
+library(png)
+library(jpeg)
+library(DT)
+
+
+pca_env <- new.env(parent = globalenv())
+data1_env <- new.env(parent = globalenv())
+data2_env <- new.env(parent = globalenv())
+source("PCA/pca_tab.R", local = pca_env, chdir = TRUE, encoding = "UTF-8")
+source("Data1/app_data1.R", local = data1_env, chdir = TRUE, encoding = "UTF-8")
+source("Data2/data2tab.R", local = data2_env, chdir = TRUE, encoding = "UTF-8")
+
+
+ui <- page_navbar(
+  title = "TAFS",
+  fillable = FALSE,
+  theme = bs_theme(version = 5, primary = "#5B3A9E",
+                   base_font = font_collection("system-ui", "sans-serif")),
+  pca_env$pca_ui,
+  nav_panel("Data 1", data1_env$data1_ui("data1")),
+  nav_panel("Data 2", data2_env$data2_ui()),
+  nav_panel("AI",
+            h4("Ethics statement"),
+            p("We understand the rules on data and AI use for this project, including following the license and privacy rules",
+              "of every dataset we used, understanding all of our code, and knowing that presenting AI output as our own work may be",
+              "academic misconduct. We certify that we have followed all of them. Any violation is our responsibility,",
+              "and we agree to receive an F in this course if we have not."),
+            p("Signed: 임서원, 조윤서, 유나안, 박채빈, 정예은"),
+            h4("What AI did and what we did"),
+            tableOutput("ai_table"),
+            h4("Reflection"),
+            tableOutput("ai_reflection"),
+            h4("Contribution"),
+            tableOutput("ai_contribution")
+  )
+)
+
+
+server <- function(input, output, session) {
+  pca_env$pca_server(input, output, session)
+  data1_env$data1_server("data1")
+  data2_env$data2_server(input, output, session)
+  
+  output$ai_table <- renderTable(data.frame(
+    Tab           = c("PCA", "Data 1", "Data 2"),
+    `What AI did` = c("TODO", "TODO", "TODO"),
+    `What we did` = c("TODO", "TODO", "TODO"),
+    check.names = FALSE))
+  output$ai_reflection <- renderTable(data.frame(
+    Member     = c("박채빈", "유나안", "임서원", "정예은", "조윤서"),
+    Reflection = c("TODO",
+                   "TODO", 
+                   "TODO", 
+                   "TODO", 
+                   "TODO"))) #TODO: one or two paragraphs: what AI helped with, where it failed, what you learned.
+
+  output$ai_contribution <- renderTable(data.frame(
+    
+    Member = c(
+      "박채빈",
+      "유나안",
+      "임서원",
+      "정예은",
+      "조윤서"
+    ),
+    
+    Contribution = c(
+      "TODO",
+      "TODO",
+      "TODO",
+      "TODO",
+      "TODO"
+    )
+  ))
+}
+
+  
+shinyApp(ui, server)
+
