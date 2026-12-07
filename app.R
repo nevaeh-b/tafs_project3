@@ -49,7 +49,7 @@ server <- function(input, output, session) {
   
   output$ai_table <- renderTable(data.frame(
     Tab           = c("PCA", "Data 1", "Data 2"),
-    `What AI did` = c("TODO", "직접 표준화, Spearman 등의 분석 설명, Rshiny 코드 작성을 도와줌", "구현 전 시각화 예시를 보여줌, 매개변수나 몰랐던 함수 코드들을 알려줌, Rshiny와 Streamlit 작성 코드들을 알려줌
+    `What AI did` = c("PCA 탭 코드 초안 작성과 수정, 시각화 구현 방법과 배포 오류 해결 방법을 알려줌", "직접 표준화, Spearman 등의 분석 설명, Rshiny 코드 작성을 도와줌", "구현 전 시각화 예시를 보여줌, 매개변수나 몰랐던 함수 코드들을 알려줌, Rshiny와 Streamlit 작성 코드들을 알려줌
 "),
     `What we did` = c("TODO", "P2 결과 바탕으로 분석 방향 설정, 이상치 및 그 원인 탐색, 분석 결과 해석하고 앱 구성", "전처리 전 실제로 코드 치면서 데이터셋 확인 및 전처리 방향 잡기, 분석 범위와 비교할 업종 선택, 시각화 된 것을 보고 어느 부분에서 문제가 있었는지 찾고 수정"),
     check.names = FALSE))
@@ -75,7 +75,7 @@ server <- function(input, output, session) {
     
     Contribution = c(
       "Data2 Industry Comparison 탭 구현",
-      "TODO",
+      "PCA 탭 구현",
       "Data1 탭 구현 (규모/업종 회귀 모형 비교)",
       "Data1 탭 구현 (직접표준화, 이상치 탐색 및 민감도 분석)",
       "Data2 전처리 및 Data2 (Data Overview, Preprocessing) 탭 구현"
